@@ -1,1 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Loja de pneus com ofertas, montagem, balanceamento e alinhamento." />
+  <title>Pneu Center | Pneus e Serviços</title>
 
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f4f4;
+      color: #1f1f1f;
+    }
+
+    header {
+      background: #111;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,.18);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 900;
+      color: #ffd400;
+      letter-spacing: .5px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    nav a:hover {
+      color: #ffd400;
+    }
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.45)),
+        url('https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=1800&q=85') center/cover;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 1180px;
+      width: 100%;
+      margin: auto;
+      padding: 70px 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #ffd400;
+      color: #111;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: .98;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: #eee;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 24px;
+      border-radius: 8px;
+      background: #ffd400;
+      color: #111;
+      text-decoration: none;
+      font-weight: 900;
+      transition: .2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #ffe04b;
+    }
+
+    .btn-dark {
+      background: #161616;
+      color: #fff;
+    }
+
+    .section {
+      max-width: 1180px;
+      margin: auto;
+      padding: 75px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-title span {
+      color: #c89f00;
+      font-weight: 900;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      margin-top: 8px;
+      font-size: 38px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+      transition: .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .card-content {
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 9px;
+    }
+
+    .card p {
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .price {
+      font-size: 27px;
+      font-weight: 900;
+      margin: 8px 0 18px;
+    }
+
+    .price small {
+      font-size: 14px;
+      font-weight: normal;
+      color: #777;
+    }
+
+    .services {
+      background: #151515;
+      color: #fff;
+    }
+
+    .services .section-title h2 {
+      color: #fff;
+    }
+
+    .service-card {
+      background: #232323;
+      padding: 30px;
+      border-radius: 14px;
+      border-bottom: 4px solid #ffd400;
+    }
+
+    .service-card .icon {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .service-card p {
+      color: #bbb;
+      line-height: 1.6;
+    }
+
+    .cta {
+      background: #ffd400;
+      padding: 55px 20px;
+    }
+
+    .cta-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .cta h2 {
+      font-size: 35px;
+      margin-bottom: 7px;
+    }
+
+    .contact {
+      background: #fff;
+      border-radius: 16px;
+      padding: 35px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+      max-width: 780px;
+      margin: auto;
+    }
+
+    .contact input,
+    .contact select,
+    .contact textarea {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 13px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .contact textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    footer {
+      background: #0d0d0d;
+      color: #aaa;
+      padding: 35px 20px;
+      text-align: center;
+    }
+
+    footer strong {
+      color: #ffd400;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      font-size: 29px;
+      box-shadow: 0 6px 22px rgba(0,0,0,.25);
+      z-index: 1000;
+    }
+
+    @media (max-width: 800px) {
+      nav { display: none; }
+      .grid { grid-template-columns: 1fr; }
+      .cta-inner { flex-direction: column; text-align: center; }
+      .hero { min-height: 540px; }
+      .hero p { font-size: 17px; }
+      .section-title h2 { font-size: 31px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">PNEU CENTER</div>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#pneus">Pneus</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <span class="tag">OFERTAS ESPECIAIS</span>
+    <h1>Seu carro merece pneus de confiança.</h1>
+    <p>
+      Pneus novos, montagem, alinhamento e balanceamento com atendimento rápido
+      e preços competitivos.
+    </p>
+    <a class="btn" href="#pneus">Ver ofertas</a>
+  </div>
+</section>
+
+<section class="section" id="pneus">
+  <div class="section-title">
+    <span>Destaques</span>
+    <h2>Pneus em promoção</h2>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1600861194942-f883de0dfe96?auto=format&fit=crop&w=900&q=80" alt="Pneu aro 14">
+      <div class="card-content">
+        <h3>Pneu 175/70 R14</h3>
+        <p>Excelente opção para uso urbano, conforto e boa durabilidade.</p>
+        <div class="price">R$ 329,90 <small>/ unidade</small></div>
+        <a class="btn" href="https://wa.me/5500000000000?text=Olá,%20quero%20saber%20mais%20sobre%20o%20pneu%20175%2F70%20R14">Comprar no WhatsApp</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1629897048514-3dd7414fe72a?auto=format&fit=crop&w=900&q=80" alt="Pneu aro 15">
+      <div class="card-content">
+        <h3>Pneu 185/65 R15</h3>
+        <p>Boa aderência e estabilidade para viagens e uso diário.</p>
+        <div class="price">R$ 389,90 <small>/ unidade</small></div>
+        <a class="btn" href="https://wa.me/5500000000000?text=Olá,%20quero%20saber%20mais%20sobre%20o%20pneu%20185%2F65%20R15">Comprar no WhatsApp</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1611016186353-9af58c69a533?auto=format&fit=crop&w=900&q=80" alt="Pneu SUV">
+      <div class="card-content">
+        <h3>Pneu SUV 225/65 R17</h3>
+        <p>Resistência, segurança e desempenho para SUV e estrada.</p>
+        <div class="price">R$ 599,90 <small>/ unidade</small></div>
+        <a class="btn" href="https://wa.me/5500000000000?text=Olá,%20quero%20saber%20mais%20sobre%20o%20pneu%20SUV%20225%2F65%20R17">Comprar no WhatsApp</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="section">
+    <div class="section-title">
+      <span>Oficina</span>
+      <h2>Nossos serviços</h2>
+    </div>
+
+    <div class="grid">
+      <div class="service-card">
+        <div class="icon">⚙️</div>
+        <h3>Alinhamento</h3>
+        <p>Mais estabilidade, segurança e maior vida útil para os pneus.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🔧</div>
+        <h3>Balanceamento</h3>
+        <p>Reduza vibrações e tenha uma condução mais confortável.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🚗</div>
+        <h3>Montagem</h3>
+        <p>Troca e montagem de pneus com rapidez e cuidado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-inner">
+    <div>
+      <h2>Não sabe qual pneu comprar?</h2>
+      <p>Fale conosco e informe o modelo e ano do seu veículo.</p>
+    </div>
+    <a class="btn btn-dark" href="https://wa.me/5500000000000?text=Olá,%20preciso%20de%20ajuda%20para%20escolher%20o%20pneu%20do%20meu%20carro.">Falar no WhatsApp</a>
+  </div>
+</section>
+
+<section class="section" id="contato">
+  <div class="section-title">
+    <span>Atendimento</span>
+    <h2>Peça seu orçamento</h2>
+  </div>
+
+  <div class="contact">
+    <form onsubmit="enviarWhatsApp(event)">
+      <input id="nome" type="text" placeholder="Seu nome" required>
+      <input id="carro" type="text" placeholder="Modelo do veículo" required>
+      <select id="servico" required>
+        <option value="">O que você procura?</option>
+        <option>Pneus</option>
+        <option>Alinhamento</option>
+        <option>Balanceamento</option>
+        <option>Montagem</option>
+      </select>
+      <textarea id="mensagem" placeholder="Escreva uma mensagem"></textarea>
+      <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p><strong>PNEU CENTER</strong> • Pneus e serviços automotivos</p>
+  <p style="margin-top:8px;">© 2026 Todos os direitos reservados.</p>
+</footer>
+
+<a class="whatsapp"
+   href="https://wa.me/5500000000000?text=Olá,%20vim%20pelo%20site."
+   aria-label="WhatsApp">☎</a>
+
+<script>
+  // TROQUE 5500000000000 PELO SEU NÚMERO:
+  // Exemplo Brasil: 5563999999999
+  const telefoneWhatsApp = "5500000000000";
+
+  function enviarWhatsApp(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById("nome").value;
+    const carro = document.getElementById("carro").value;
+    const servico = document.getElementById("servico").value;
+    const mensagem = document.getElementById("mensagem").value;
+
+    const texto =
+      `Olá! Meu nome é ${nome}.%0A` +
+      `Veículo: ${carro}.%0A` +
+      `Interesse: ${servico}.%0A` +
+      `Mensagem: ${mensagem}`;
+
+    window.open(`https://wa.me/${telefoneWhatsApp}?text=${texto}`, "_blank");
+  }
+</script>
+
+</body>
+</html>
